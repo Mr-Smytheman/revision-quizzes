@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y12 Economics – Microeconomics Quiz</title>
+<style>
+:root{--ink:#1c2733;--mut:#5b6877;--navy:#1f3a5f;--teal:#0f7b8a;--bg:#eef2f7;--card:#fff;--g:#1e8449;--gb:#e6f4ec;--r:#b03a2e;--rb:#fbeae8;--a:#b9770e;--ab:#fdf3e1}
+*{box-sizing:border-box}
+html{font-size:16px}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,Arial,sans-serif}
+#app{height:100vh;height:100dvh;max-width:74rem;margin:0 auto;padding:.5rem .8rem .6rem;display:flex;flex-direction:column;gap:.45rem}
+.top{display:flex;align-items:center;gap:.8rem;flex:0 0 auto}
+.brand{font-size:1.05rem;color:var(--navy)}.sub{margin-left:auto;color:var(--mut);font-size:.85rem}
+.cnt{margin-left:auto;color:var(--mut);font-size:.85rem}
+.pips{display:flex;gap:.2rem}.pips i{width:.9rem;height:.4rem;border-radius:.2rem;background:#cfd8e3}.pips i.on{background:var(--teal)}
+.bar{height:.35rem;background:#d7e0ea;border-radius:.2rem;flex:0 0 auto;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+#main{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.5rem}
+#main>*{flex:0 0 auto}
+.card{background:var(--card);border-radius:.7rem;box-shadow:0 .1rem .5rem rgba(20,40,70,.09);padding:.7rem .9rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem}
+.tag{font-size:.72rem;font-weight:700;background:#e8eef6;color:var(--navy);padding:.15rem .5rem;border-radius:1rem;white-space:nowrap}
+.tag.ty{background:#f1f1f1;color:var(--mut)}
+.L1{background:#dff1e6;color:#1e6b3e}.L2{background:#dcecf7;color:#1f5f8c}.L3{background:#e9e2f5;color:#5b3d8f}.L4{background:#fde9d3;color:#9a5a10}.L5{background:#fbdcd8;color:#9b2f25}
+.qrow{display:flex;gap:1rem;align-items:center}
+.qtext{font-size:1.2rem;font-weight:600;line-height:1.35}
+.figbox{flex:0 0 auto}.fig{height:11.5rem;width:auto;display:block}
+.fig text{font:8px 'Segoe UI',Arial,sans-serif;fill:var(--ink)}.fig .al{font-style:italic;fill:var(--mut)}
+.fig .ax{stroke:#333;fill:none;stroke-width:1.2}.fig .ln{fill:none;stroke-width:1.9}
+.fig .cS{stroke:#c0392b}.fig .cD{stroke:#2471a3}.fig .cX{stroke:#7d3c98}.fig .cO{stroke:#d68910}
+.fig .cSt{fill:#c0392b}.fig .cDt{fill:#2471a3}.fig .cXt{fill:#7d3c98}.fig .cOt{fill:#d68910}.fig .lb text{font-weight:700;fill:inherit}
+.fig .ds{stroke:#667;stroke-dasharray:3 2;fill:none;stroke-width:.8}.fig .dt{fill:var(--ink)}.fig .dl{font-weight:700}
+.fig .f1{fill:rgba(46,134,193,.28)}.fig .f2{fill:rgba(230,126,34,.32)}.fig .f3{fill:rgba(192,57,43,.3)}
+.ac{display:flex;flex-direction:column;gap:.4rem}
+.list{display:flex;flex-direction:column;gap:.4rem}
+@media(min-width:760px){.list{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}}
+.opt{display:flex;align-items:center;gap:.6rem;text-align:left;font:inherit;font-size:1rem;background:#f7f9fc;border:.12rem solid #dbe3ee;border-radius:.6rem;padding:.55rem .7rem;min-height:2.75rem;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#eefafb}
+.opt:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:.18rem solid var(--teal);outline-offset:.1rem}
+.opt.sel{border-color:var(--teal);background:#e3f4f6}
+.opt:disabled{cursor:default;color:var(--ink)}
+.kk{flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:.4rem;background:#e0e8f2;color:var(--navy);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.ot{flex:1}.mk{flex:0 0 auto;font-weight:700;font-size:.8rem}
+.opt.right{background:var(--gb);border-color:var(--g)}.opt.right .mk{color:var(--g);font-size:1.1rem}
+.opt.wrong{background:var(--rb);border-color:var(--r)}.opt.wrong .mk{color:var(--r);font-size:1.1rem}
+.opt.missed{background:var(--ab);border-color:var(--a)}.opt.missed .mk{color:var(--a)}
+.opt.right .kk{background:var(--g);color:#fff}
+.matchbox{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mcol{display:flex;flex-direction:column;gap:.4rem}
+.mt{font:inherit;font-size:.95rem;text-align:left;background:#f7f9fc;border:.12rem solid #dbe3ee;border-radius:.6rem;padding:.5rem .65rem;min-height:2.6rem;cursor:pointer;color:var(--ink)}
+.mt.sel{border-color:var(--teal);background:#e3f4f6}.mt.right{background:var(--gb);border-color:var(--g);color:var(--ink)}
+.shake{animation:sh .35s;border-color:var(--r)!important;background:var(--rb)!important}
+@keyframes sh{20%,60%{transform:translateX(-.25rem)}40%,80%{transform:translateX(.25rem)}}
+.numbox{flex-direction:row;align-items:center;gap:.5rem}.nl{font-weight:600}.nu{font-weight:700;font-size:1.1rem}
+#ni{font:inherit;font-size:1.25rem;width:11rem;padding:.4rem .6rem;border:.15rem solid #c9d4e2;border-radius:.5rem}
+#ni.right{border-color:var(--g);background:var(--gb)}#ni.wrong{border-color:var(--r);background:var(--rb)}
+.gaptext{font-size:1.15rem;line-height:2.4;font-weight:600}
+.gaptext select{font:inherit;font-size:1rem;padding:.25rem .4rem;border:.12rem solid #b8c6d8;border-radius:.45rem;background:#fff;color:var(--ink);margin:0 .15rem}
+.gaptext select.right{border-color:var(--g);background:var(--gb)}.gaptext select.wrong{border-color:var(--r);background:var(--rb)}
+.sortbox{align-items:center;text-align:center;gap:.6rem}
+.sitem{font-size:1.25rem;font-weight:700;background:#f2f6fb;border:.12rem dashed #aab9cc;border-radius:.7rem;padding:.9rem 1.2rem;min-width:60%}
+.scats{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;width:100%}
+.scat{font:inherit;font-weight:700;font-size:1rem;flex:1 1 9rem;max-width:16rem;padding:.7rem .8rem;border:.15rem solid var(--navy);background:#fff;color:var(--navy);border-radius:.6rem;cursor:pointer}
+.scat:hover{background:#eef3fa}.scat.flashr{background:var(--gb);border-color:var(--g)}.sprog{color:var(--mut);font-size:.85rem}
+.foot{flex:0 0 auto;display:flex;flex-direction:column;gap:.4rem}
+.fb{border-left:.4rem solid;border-radius:.5rem;padding:.55rem .8rem;font-size:.95rem;line-height:1.4;max-height:30vh;overflow:hidden}
+.fb.hide{display:none}.fb.good{background:var(--gb);border-color:var(--g)}.fb.bad{background:var(--rb);border-color:var(--r)}
+.fb.good>b:first-child{color:var(--g)}.fb.bad>b:first-child{color:var(--r)}
+.btns{display:flex;align-items:center;gap:.5rem}.sp{flex:1}.hint{color:var(--mut);font-size:.85rem}
+button.primary{font:inherit;font-weight:700;font-size:1rem;background:var(--navy);color:#fff;border:0;border-radius:2rem;padding:.65rem 1.5rem;min-height:2.75rem;cursor:pointer}
+button.primary:disabled{background:#a9b6c6;cursor:default}
+button.ghost{font:inherit;font-size:.9rem;background:#fff;color:var(--navy);border:.1rem solid #c4d0df;border-radius:2rem;padding:.5rem 1rem;min-height:2.5rem;cursor:pointer}
+button.ghost.sm{padding:.2rem .7rem;min-height:0;font-size:.8rem}
+.intro{font-size:.95rem;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.45rem}
+.sc{position:relative;display:flex;flex-direction:column;gap:.1rem;text-align:left;font:inherit;background:#fff;border:.14rem solid #d3dce8;border-radius:.65rem;padding:.5rem .6rem .5rem 2.2rem;cursor:pointer;color:var(--ink)}
+.sc.on{border-color:var(--teal);background:#eaf7f8}
+.ck{position:absolute;left:.6rem;top:.55rem;width:1.1rem;height:1.1rem;border:.13rem solid #8fa1b6;border-radius:.3rem;background:#fff;color:var(--teal);font-weight:900;font-size:.9rem;line-height:.9rem;text-align:center}
+.sc.on .ck{border-color:var(--teal)}
+.sn{font-weight:700;font-size:.95rem}.sr{font-size:.78rem;color:var(--mut)}
+.opts{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.og{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.ol{font-weight:700;color:var(--navy)}
+.og label{display:flex;gap:.3rem;align-items:center;cursor:pointer}
+.lvls{margin-left:auto}
+.resmain{flex-direction:row!important;gap:.7rem!important}
+.rcol{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+h3{margin:0 0 .35rem;font-size:1rem;color:var(--navy)}
+.big{display:flex;align-items:baseline;gap:.8rem}.score{font-size:2.6rem;font-weight:800}.score small{font-size:1.1rem;color:var(--mut)}
+.score.g,.g.rt{color:var(--g)}.score.a{color:var(--a)}.score.r{color:var(--r)}
+.row{display:flex;align-items:center;gap:.5rem;margin:.18rem 0;font-size:.88rem}
+.rn{flex:0 0 11rem}.rb{flex:1;height:.6rem;background:#e5ebf3;border-radius:.4rem;overflow:hidden}.rb i{display:block;height:100%}
+.rb i.g{background:var(--g)}.rb i.a{background:#e0a030}.rb i.r{background:var(--r)}.rp{flex:0 0 2.6rem;text-align:right;font-weight:700}
+.lvrow{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.4rem}
+.plan{flex:1 1 auto}
+.step{display:flex;gap:.7rem;margin:.55rem 0;align-items:flex-start}
+.num{flex:0 0 auto;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center}
+.st{font-size:1rem}.sd{font-size:.92rem;line-height:1.4;color:#33414f;margin-top:.15rem}
+.tag.rt{background:var(--rb);color:var(--r)}.tag.at{background:var(--ab);color:var(--a)}
+.tip{margin-top:.5rem;padding:.5rem .7rem;background:#eef3fa;border-radius:.5rem;font-size:.9rem}.tip.ok{background:var(--gb)}
+.startmain .card.intro{padding:.5rem .8rem}
+@media(max-width:760px){.resmain{flex-direction:column!important}.qrow{flex-direction:column;align-items:flex-start;gap:.3rem}.fig{height:8rem}.rn{flex-basis:7rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== QUESTION BANK: Edexcel A-level Economics A (9EC0) microeconomics: Theme 1 + Theme 3 =====
+   Item builders. Level: 1 Recall, 2 Understand, 3 Apply, 4 Exam context, 5 Chain & evaluate.
+   For M/X/G the FIRST option given is the correct one (order is shuffled when shown). */
+const M=(l,ref,q,o,e,fig)=>({t:'mcq',l,ref,q,o,e,fig});
+const X=(l,ref,q,good,bad,e)=>({t:'multi',l,ref,q,good,bad,e});
+const T=(l,ref,q,v,e)=>({t:'tf',l,ref,q,v,e});
+const P=(l,ref,q,pairs,e)=>({t:'match',l,ref,q,pairs,e});
+const O=(l,ref,q,steps,e)=>({t:'order',l,ref,q,steps,e});
+const N=(l,ref,q,a,tol,unit,e,fig)=>({t:'num',l,ref,q,a,tol,unit,e,fig});
+const G=(l,ref,q,gaps,e)=>({t:'gap',l,ref,q,gaps,e});
+const S=(l,ref,q,cats,items,e)=>({t:'sort',l,ref,q,cats,items,e});
+
+const REFS={
+'1.1.1':'Economics as a social science','1.1.2':'Positive and normative statements','1.1.3':'The economic problem','1.1.4':'Production possibility frontiers','1.1.6':'Economic systems',
+'1.2.1':'Rational decision making','1.2.2':'Demand','1.2.3':'Elasticities of demand','1.2.4':'Supply','1.2.5':'Elasticity of supply','1.2.6':'Price determination','1.2.7':'The price mechanism','1.2.8':'Consumer and producer surplus','1.2.9':'Indirect taxes and subsidies','1.2.10':'Alternative views of consumer behaviour',
+'1.3.1':'Types of market failure','1.3.2':'Externalities','1.3.3':'Public goods','1.3.4':'Information gaps','1.4.1':'Government intervention in markets','1.4.2':'Government failure',
+'3.1.1':'Sizes and types of firms','3.1.2':'Business growth','3.2.1':'Business objectives',
+'3.3.1':'Revenue','3.3.2':'Costs','3.3.3':'Economies and diseconomies of scale','3.3.4':'Normal and supernormal profit',
+'3.4.1':'Efficiency','3.4.2':'Perfect competition','3.4.4':'Oligopoly','3.4.5':'Monopoly','3.4.6':'Monopsony',
+'3.5.1':'Demand for labour','3.5.2':'Supply of labour','3.5.3':'Wage determination','3.6.1':'Government intervention (competition)','3.6.2':'Impact and limits of intervention'
+};
+
+const SEC=[
+/* ---------- 1 ---------- */
+{id:'nat',name:'Nature of economics & rational behaviour',short:'Nature of economics',refs:'1.1 · 1.2.1 · 1.2.10',items:[
+M(1,'1.1.2',`Which of these is a NORMATIVE statement?`,[`The government should raise the minimum wage`,`UK inflation was 4% last year`,`Higher incomes increase demand for luxury cars`,`Unemployment fell between 2022 and 2023`],`Normative statements contain value judgements (look for "should"). They cannot be tested with data alone. The others are positive: they can be checked against evidence.`),
+T(1,'1.1.3',`Scarcity exists because human wants are unlimited but resources are finite.`,true,`Scarcity is the basic economic problem. It forces economic agents to make choices, and every choice has an opportunity cost.`),
+P(1,'1.1.1',`Match each term to its meaning.`,[[`Ceteris paribus`,`All other factors are held constant`],[`Opportunity cost`,`The next best alternative given up`],[`Capital good`,`A good used to produce other goods`],[`Consumer good`,`A good that directly satisfies wants`]],`Ceteris paribus lets economists isolate one change at a time when building a model.`),
+M(2,'1.1.3',`Which of these is a NON-renewable resource?`,[`Natural gas`,`Wind power`,`Solar energy`,`Timber from a managed forest`],`Fossil fuels cannot be replaced within a human timescale. Wind, solar and managed forestry are renewable.`),
+S(2,'1.1.2',`Sort each statement.`,[`Positive`,`Normative`],[[`The UK unemployment rate is 4.2%`,0],[`Wages should rise faster than prices`,1],[`A tax rise on cigarettes will cut consumption`,0],[`Income inequality is too high`,1],[`Cutting interest rates increases borrowing`,0]],`Positive statements can be tested, even if they turn out to be wrong. Normative statements rest on value judgements ("should", "too high").`),
+M(2,'1.1.4',`Which event shifts a country's PPF outwards?`,[`An improvement in technology`,`Resources move from capital goods to consumer goods`,`Unemployment rises`,`The economy moves along its PPF`],`Only a change in the quantity or quality of resources shifts the PPF. Reallocation is a movement along it. Rising unemployment moves the economy inside it.`),
+P(2,'1.2.10',`Match each alternative view of consumer behaviour to its example.`,[[`Herding`,`Buying a product because everyone else is`],[`Habitual behaviour`,`Repeat purchases without comparing options`],[`Weakness at computation`,`Misjudging a "buy one, get one half price" deal`]],`These are reasons why consumers may not behave as rational utility maximisers.`),
+M(3,'1.2.1',`A shopper buys the same brand every week without comparing prices. Which assumption of rational decision making does this challenge?`,[`Consumers aim to maximise utility by comparing options`,`Firms aim to maximise profit`,`Resources are scarce`,`Prices always rise over time`],`Habitual behaviour means choices are made automatically, so consumers may not be maximising utility.`),
+M(3,'1.1.4',`What does point C, outside the curve, show?`,[`A combination that cannot be reached with current resources`,`Efficient use of all resources`,`Unemployed resources`,`A fall in productive capacity`],`Points outside the PPF are unobtainable until there is economic growth. Points inside show unemployed or inefficiently used resources.`,'ppf'),
+N(3,'1.1.4',`Moving along a PPF, a country gives up 15 tonnes of wheat to produce 10 extra cars. What is the opportunity cost of ONE extra car, in tonnes of wheat?`,1.5,.01,`tonnes`,`15 ÷ 10 = 1.5 tonnes of wheat per car.`),
+X(4,'1.1.4',`Which TWO events could shift a country's PPF outwards?`,[`Discovery of new oil reserves`,`Immigration that increases the labour force`],[`A fall in unemployment`,`Moving resources from capital to consumer goods`],`Outward shifts need more or better resources. Falling unemployment moves the economy towards the curve. Reallocating is a movement along it.`),
+M(4,'1.1.6',`Which is a recognised DISADVANTAGE of a command economy?`,[`Without price signals, resources are often misallocated, causing shortages and surpluses`,`Prices change too quickly`,`Firms have too much freedom`,`There is no role for the state`],`Central planners lack the information that prices provide in a market, so planning errors are common. Hayek made this argument.`),
+O(5,'1.1.4',`Put this chain of reasoning in order: why investing in capital goods can raise future living standards.`,[`A country devotes more resources to capital goods`,`There is an opportunity cost: fewer consumer goods now`,`The capital stock grows`,`Productive capacity rises, shifting the PPF outwards`,`More of both types of goods can be produced in future`],`Good chains link each step with "which leads to". Note the opportunity cost step: it is the trade-off that makes this an economic decision.`),
+G(5,'1.1.1',`Economists use ceteris paribus to {0} one variable at a time because they {1} run controlled experiments, so their conclusions depend on {2}.`,[[`isolate`,`ignore`],[`cannot`,`can easily`],[`assumptions`,`proven laws`]],`Economics is a social science. Models simplify reality with assumptions, so predictions are always conditional.`)
+]},
+/* ---------- 2 ---------- */
+{id:'ds',name:'Demand, supply & the price mechanism',short:'Demand & supply',refs:'1.2.2 · 1.2.4 · 1.2.6 · 1.2.7',items:[
+M(1,'1.2.2',`A change in the price of the good itself causes:`,[`A movement along the demand curve`,`A shift of the demand curve`,`A shift of the supply curve`,`A change in consumer income`],`A price change moves us along a curve. A shift needs a change in a condition of demand or supply, such as income, tastes or costs.`),
+T(1,'1.2.6',`At the equilibrium price, quantity demanded equals quantity supplied.`,true,`Equilibrium is where the market clears: there is no excess demand or excess supply.`),
+P(1,'1.2.7',`Match each function of the price mechanism to its meaning.`,[[`Rationing`,`Price allocates scarce goods to those willing and able to pay`],[`Signalling`,`Price changes tell producers where resources are wanted`],[`Incentive`,`Higher prices encourage firms to supply more`]],`The price mechanism allocates resources through these three functions.`),
+X(2,'1.2.2',`Select ALL the changes that shift the demand curve for a normal good to the RIGHT.`,[`A rise in consumer incomes`,`A fall in the price of a complement`,`A successful advertising campaign`],[`A fall in the price of the good itself`,`A fall in production costs`],`Income, prices of related goods and tastes are conditions of demand. The good's own price causes a movement, and costs affect supply.`),
+S(2,'1.2.2 / 1.2.4',`Which curve does each change shift?`,[`Demand`,`Supply`],[[`A change in consumer tastes`,0],[`A rise in wage costs`,1],[`A government subsidy to producers`,1],[`A fall in the price of a substitute`,0],[`New technology that cuts production costs`,1],[`A rise in the population`,0]],`Demand shifts come from the buyers' side (income, tastes, related goods, population). Supply shifts come from the producers' side (costs, technology, taxes, subsidies).`),
+M(2,'1.2.6',`The price is set ABOVE equilibrium. Which statement is correct?`,[`There is excess supply, so competition pushes the price down`,`There is excess demand, so the price rises`,`The market is in equilibrium`,`Quantity demanded exceeds quantity supplied`],`Above equilibrium, quantity supplied exceeds quantity demanded. Unsold stock encourages firms to cut prices until the market clears.`),
+M(3,'1.2.6',`Demand shifts from D to D1. What happens to equilibrium price and quantity?`,[`Both rise`,`Price rises, quantity falls`,`Price falls, quantity rises`,`Both fall`],`The rightward shift creates excess demand at P1. The price rises, which extends supply, so the new equilibrium has a higher price and a higher quantity.`,'sd1'),
+N(3,'1.2.6',`Demand: Qd = 120 − 4P. Supply: Qs = 20 + 6P. What is the equilibrium price (£)?`,10,.01,`£`,`Set Qd = Qs: 120 − 4P = 20 + 6P, so 100 = 10P, so P = £10.`),
+M(4,'1.2.6',`A heatwave raises demand for ice cream while a strike cuts supply. What is CERTAIN to happen?`,[`The equilibrium price rises`,`The equilibrium quantity rises`,`The equilibrium quantity falls`,`The equilibrium price falls`],`A rightward demand shift raises price and quantity. A leftward supply shift raises price but lowers quantity. Price must rise, but quantity is uncertain.`),
+X(4,'1.2.7',`Tickets for a concert sell out in minutes, and resale prices soar. Which TWO price mechanism functions are shown?`,[`Rationing: those most willing to pay get the tickets`,`Signalling: high prices show the strength of demand`],[`Redistributing income equally`,`Removing scarcity`],`High prices ration scarce tickets and signal to promoters that supply could profitably expand. Price never removes scarcity.`),
+O(5,'1.2.6',`Put this chain in order: a shift in tastes towards plant-based milk.`,[`Tastes change in favour of plant-based milk`,`The demand curve shifts to the right`,`There is excess demand at the original price`,`The price rises, signalling higher profit opportunities`,`Firms are incentivised to supply more`,`A new equilibrium with higher price and quantity`],`Strong answers show the price mechanism at work: price rises, signals and incentivises, and the market moves to a new equilibrium.`),
+G(5,'1.2.4',`A fall in raw material costs shifts supply {0}, creating {1} at the original price. The price {2}, so quantity demanded {3}, a movement along the demand curve.`,[[`right`,`left`],[`excess supply`,`excess demand`],[`falls`,`rises`],[`extends`,`contracts`]],`Be precise: the supply SHIFT causes a price change, and the price change causes a MOVEMENT along demand.`)
+]},
+/* ---------- 3 ---------- */
+{id:'el',name:'Elasticities of demand & supply',short:'Elasticities',refs:'1.2.3 · 1.2.5',items:[
+M(1,'1.2.3',`Price elasticity of demand (PED) measures:`,[`The responsiveness of quantity demanded to a change in price`,`The responsiveness of quantity supplied to a change in price`,`The responsiveness of demand to a change in income`,`The size of a price change`],`PED = % change in quantity demanded ÷ % change in price.`),
+T(1,'1.2.3',`A PED of −2.5 means demand is price elastic.`,true,`Ignore the sign when judging size. 2.5 is greater than 1, so demand is relatively elastic: quantity responds more than price.`),
+P(1,'1.2.3',`Match each measure to its formula.`,[[`PED`,`% change in Qd ÷ % change in price`],[`YED`,`% change in Qd ÷ % change in income`],[`XED`,`% change in Qd of A ÷ % change in price of B`],[`PES`,`% change in Qs ÷ % change in price`]],`All use percentage changes, which is why the units of the good and the price do not matter.`),
+M(2,'1.2.3',`A good has a YED of −0.4. It is:`,[`An inferior good`,`A normal necessity`,`A luxury good`,`A substitute`],`Negative YED means demand falls as income rises: an inferior good.`),
+S(2,'1.2.3',`Which makes demand more likely to be elastic or inelastic?`,[`Elastic`,`Inelastic`],[[`Many close substitutes`,0],[`A necessity such as insulin`,1],[`Plenty of time to adjust`,0],[`A tiny share of income (salt)`,1],[`A luxury holiday`,0],[`An addictive good`,1]],`Substitutes, time and the share of income increase elasticity. Necessities and addiction reduce it.`),
+M(2,'1.2.3',`The cross elasticity of demand (XED) between tea and coffee is +1.8. The goods are:`,[`Substitutes`,`Complements`,`Unrelated`,`Inferior goods`],`Positive XED means that when the price of one rises, demand for the other rises: they are substitutes. Negative means complements.`),
+N(3,'1.2.3',`Price rises from £50 to £55 and quantity demanded falls from 1,000 to 850. Calculate PED (1 d.p.).`,-1.5,.05,``,`%ΔP = +10%. %ΔQd = −15%. PED = −15 ÷ 10 = −1.5, so demand is elastic.`),
+N(3,'1.2.3',`PED = −0.5. A firm raises price by 10%. Approximately what is the % change in total revenue?`,4.5,.3,`%`,`Quantity falls by 5%. Revenue changes by 1.10 × 0.95 = 1.045, a rise of about 4.5%.`),
+M(4,'1.2.3',`A rail company finds PED for peak commuter tickets is −0.3. Which pricing decision is most likely to raise revenue?`,[`Raise prices: the % fall in quantity is smaller than the % rise in price`,`Cut prices to attract more passengers`,`Keep prices unchanged`,`Raise prices: demand is elastic`],`With inelastic demand, a price rise raises total revenue. Commuters have few substitutes and need to travel at peak times.`),
+M(4,'1.2.5',`Why is the price elasticity of supply of fresh strawberries low in the SHORT RUN?`,[`Output depends on the growing season, so supply cannot expand quickly`,`Strawberries are a luxury good`,`Demand for strawberries is elastic`,`There are many substitutes for strawberries`],`PES depends on how fast firms can raise output: time, spare capacity, stocks and perishability. Strawberries are perishable and slow to grow.`),
+G(5,'1.2.3',`A tax on cigarettes raises the price. Because demand is {0}, quantity falls by a {1} percentage than the price rise, so total revenue {2} and the tax burden falls mainly on {3}.`,[[`inelastic`,`elastic`],[`smaller`,`larger`],[`rises`,`falls`],[`consumers`,`producers`]],`Inelastic demand means producers can pass the tax on. That is why governments tax goods like tobacco and fuel.`),
+O(5,'1.2.3',`Put this chain in order: why a firm with a new product that has few substitutes can raise price.`,[`Few close substitutes are available`,`Demand is price inelastic`,`A price rise causes a proportionally smaller fall in quantity`,`Total revenue increases`,`Profit is likely to rise, provided costs do not rise by more`],`Chains start with a cause (few substitutes) and end with the effect on the firm's objective (profit). Evaluate: it depends on how long the advantage lasts.`)
+]},
+/* ---------- 4 ---------- */
+{id:'tx',name:'Surplus, indirect taxes & subsidies',short:'Taxes & subsidies',refs:'1.2.8 · 1.2.9',items:[
+M(1,'1.2.8',`Consumer surplus is:`,[`The difference between what consumers are willing to pay and what they actually pay`,`The difference between price and cost of production`,`Total revenue minus total cost`,`The quantity bought at equilibrium`],`Consumer surplus is the area below the demand curve and above the price.`),
+T(1,'1.2.8',`Producer surplus is the difference between the price received and the minimum price producers would accept.`,true,`It is the area above the supply curve and below the price.`),
+M(1,'1.2.9',`An indirect tax is:`,[`A tax on spending, such as VAT or fuel duty`,`A tax on incomes`,`A tax on company profits`,`A tax on wealth`],`Indirect taxes are paid by firms to the government but are built into prices.`),
+M(2,'1.2.9',`An AD VALOREM tax is:`,[`A percentage of the price`,`A fixed sum per unit`,`A one-off payment`,`A tax on profits`],`A specific tax is a fixed amount per unit. An ad valorem tax is a percentage, so the tax per unit rises with the price.`),
+M(2,'1.2.9',`A per-unit subsidy paid to producers shifts:`,[`The supply curve to the right`,`The supply curve to the left`,`The demand curve to the right`,`The demand curve to the left`],`A subsidy cuts firms' costs, so they supply more at every price.`),
+X(2,'1.2.9',`Select ALL that are true after a per-unit indirect tax is imposed.`,[`The supply curve shifts left by the amount of the tax`,`The equilibrium price rises`,`The equilibrium quantity falls`,`The government gains tax revenue`],[`The equilibrium quantity rises`,`Consumer surplus increases`],`The tax raises costs, the price rises, quantity contracts, and consumer and producer surplus both fall.`),
+M(3,'1.2.9',`In the diagram, which area shows the CONSUMERS' share of the tax burden?`,[`Area A`,`Area B`,`Areas A and B together`,`The area below P3`],`Consumers pay the new price P2 instead of P1. The gap P1 to P2 over the new quantity is their share of the tax. Area B is the producers' share.`,'tax'),
+N(3,'1.2.9',`A specific tax of £2 per unit is imposed. Equilibrium quantity after the tax is 600 units. How much tax revenue does the government receive (£)?`,1200,1,`£`,`Revenue = tax per unit × quantity sold = £2 × 600 = £1,200.`),
+M(4,'1.2.9',`When is the burden of an indirect tax borne MORE by consumers?`,[`When demand is price inelastic relative to supply`,`When demand is price elastic relative to supply`,`When supply is perfectly inelastic`,`When the tax is ad valorem`],`If consumers cannot easily switch away (inelastic demand), firms pass most of the tax on in a higher price.`),
+M(4,'1.2.9',`The government subsidises electric cars. Which is the most valid evaluation point?`,[`Lower prices raise output, but the subsidy has an opportunity cost for taxpayers`,`Subsidies always increase welfare`,`Subsidies make demand more elastic`,`Subsidies shift the demand curve left`],`Subsidies can correct a positive externality but cost public money that could have been spent elsewhere. Evaluate costs against benefits.`),
+O(5,'1.2.9',`Put this chain in order: how a per-unit tax reduces consumer surplus.`,[`The government imposes a per-unit tax on producers`,`The supply curve shifts left by the amount of the tax`,`The price paid by consumers rises`,`Quantity demanded contracts along the demand curve`,`Consumer surplus falls, and a welfare loss appears`],`Chains must link cause to effect on the diagram: shift, then price change, then movement, then surplus.`),
+G(5,'1.2.9',`A subsidy lowers firms' {0} costs, shifting supply to the {1}. Price falls and output rises, so consumer surplus {2}, but taxpayers bear the {3} cost of the funds.`,[[`production`,`demand`],[`right`,`left`],[`rises`,`falls`],[`opportunity`,`marginal`]],`Link the diagram to the economics: the subsidy benefits consumers and producers, but the money could have funded something else.`)
+]},
+/* ---------- 5 ---------- */
+{id:'mf',name:'Market failure',short:'Market failure',refs:'1.3',items:[
+M(1,'1.3.1',`Market failure occurs when:`,[`The free market allocates resources inefficiently, causing a net welfare loss`,`Firms make losses`,`The government intervenes`,`Prices rise`],`Market failure means the market fails to allocate resources efficiently. Examples are externalities, public goods and information gaps.`),
+P(1,'1.3.3',`Match each term to its meaning.`,[[`Non-rival`,`One person's use does not reduce availability to others`],[`Non-excludable`,`Impossible to stop non-payers benefiting`],[`Free rider`,`Benefits without paying`],[`Public good`,`Both non-rival and non-excludable`]],`These concepts explain why public goods are under-provided by the private sector.`),
+T(1,'1.3.4',`Asymmetric information occurs when one party in a transaction knows more than the other.`,true,`Examples: sellers of used cars, and patients relying on doctors.`),
+S(2,'1.3.2',`Which type of externality is each?`,[`Negative externality`,`Positive externality`],[[`Noise from a nightclub`,0],[`Vaccination that reduces disease spread`,1],[`Fumes from a factory`,0],[`Education that raises the productivity of others`,1],[`Second-hand smoke`,0],[`A well-kept garden enjoyed by neighbours`,1]],`Externalities are spillover effects on third parties, not parties to the transaction.`),
+M(2,'1.3.3',`Which is the best example of a PURE public good?`,[`National defence`,`A toll road`,`A private school`,`A cinema`],`National defence is non-rival and non-excludable. The toll road, school and cinema can all exclude non-payers.`),
+M(2,'1.3.2',`Social cost is equal to:`,[`Private cost + external cost`,`Private cost − external cost`,`Private benefit + external benefit`,`External cost only`],`Social cost is the full cost to society. Social benefit is private benefit plus external benefit.`),
+M(3,'1.3.2',`In the diagram, the shaded triangle represents:`,[`The welfare loss from overproduction`,`Consumer surplus`,`Producer surplus`,`Tax revenue`],`The market produces at Q2, where MPC meets demand, but the social optimum is Q1. Units between Q1 and Q2 cost society more than they benefit it.`,'ext'),
+N(3,'1.3.2',`The private cost of a unit is £12 and the external cost is £5. What is the social cost of the unit (£)?`,17,.01,`£`,`Social cost = private cost + external cost = 12 + 5 = £17.`),
+M(4,'1.3.2',`A chemical plant dumps waste in a river. Why does the free market produce too many chemicals?`,[`The firm ignores external costs, so the price is too low and output is too high`,`Consumers have irrational preferences`,`There is no demand for chemicals`,`The firm has no private costs`],`MSC is above MPC but the firm only considers MPC. Price is too low and output is above the social optimum.`),
+X(4,'1.3.3',`Why would a private firm be unlikely to provide a public park or lighthouse? Select TWO.`,[`It cannot exclude non-payers, so it cannot charge`,`Free riders benefit without paying, so revenue is too low`],[`Because it is too cheap to build`,`Because demand is always zero`],`Non-excludability leads to the free-rider problem, so the private sector cannot make a profit. The state often provides these goods.`),
+O(5,'1.3.4',`Put this chain in order: why information gaps cause market failure in the used-car market.`,[`Sellers know the true quality of cars; buyers do not`,`Buyers offer only an average price`,`Sellers of high-quality cars withdraw from the market`,`Low-quality cars dominate`,`Resources are misallocated: market failure`],`This is "the market for lemons". Asymmetric information drives good products out of the market.`),
+G(5,'1.3.2',`Cigarette smoke harms bystanders, a {0} externality. MSC is {1} than MPC, so the free market output is {2} the social optimum, creating a welfare {3}.`,[[`negative`,`positive`],[`greater`,`less`],[`above`,`below`],[`loss`,`gain`]],`Always state who is harmed, that the firm or consumer ignores it, and what the diagram shows.`)
+]},
+/* ---------- 6 ---------- */
+{id:'gi',name:'Government intervention & government failure',short:'Govt intervention',refs:'1.4',items:[
+M(1,'1.4.1',`A maximum price is normally set:`,[`Below the equilibrium price`,`Above the equilibrium price`,`At the equilibrium price`,`At zero`],`A price ceiling only has an effect if it is below equilibrium. Rent controls are an example.`),
+P(1,'1.4.1',`Match each method of intervention to its description.`,[[`Minimum price`,`A price floor set above equilibrium`],[`Tradable permits`,`Firms buy and sell licences to pollute within a cap`],[`State provision`,`Government directly provides or funds the good`],[`Regulation`,`Legal rules that control behaviour`]],`The government can use taxes, subsidies, price controls, permits, provision of information and regulation.`),
+T(1,'1.4.2',`Government failure occurs when intervention leads to a net welfare loss.`,true,`Intervention is meant to correct market failure, but it can create new inefficiencies.`),
+M(2,'1.4.1',`The diagram shows a minimum price. What is created at that price?`,[`Excess supply (a surplus)`,`Excess demand (a shortage)`,`Equilibrium`,`A fall in supply`],`A floor above equilibrium means Qs is greater than Qd, so a surplus builds up.`,'floor'),
+M(2,'1.4.1',`The diagram shows a maximum price. What is created at that price?`,[`Excess demand (a shortage)`,`Excess supply (a surplus)`,`Equilibrium`,`A rise in demand`],`A ceiling below equilibrium means Qd is greater than Qs, so a shortage appears.`,'ceil'),
+S(2,'1.4.1 / 1.4.2',`Is each one a cause of GOVERNMENT failure or a reason for MARKET failure?`,[`Government failure`,`Market failure`],[[`Excessive administrative costs`,0],[`Public goods under-provided`,1],[`Distorted price signals`,0],[`Externalities not corrected`,1],[`Unintended consequences`,0],[`The free-rider problem`,1]],`Government failure comes from how the state intervenes. Market failure comes from how free markets behave.`),
+N(3,'1.4.1',`A minimum price of £8 is set. At £8, quantity demanded is 300 and quantity supplied is 520. How big is the surplus (units)?`,220,1,`units`,`Surplus = Qs − Qd = 520 − 300 = 220 units.`),
+M(3,'1.4.1',`Which is a likely consequence of a maximum price set below equilibrium?`,[`A shortage, and the risk of a black market`,`A surplus of the good`,`Higher quality`,`More firms entering`],`With excess demand, goods are rationed by queues, favouritism or illegal markets.`),
+M(4,'1.4.1',`Which is a valid advantage of tradable pollution permits?`,[`Total pollution is capped, and firms that cut emissions cheaply can sell permits`,`They guarantee zero pollution`,`They cost nothing to administer`,`They remove any need for monitoring`],`Permits combine a firm cap with a market incentive. Firms with low abatement costs cut more. Evaluate: setting the cap needs good information.`),
+X(4,'1.4.2',`A government introduces a sugar tax. Which TWO are possible causes of government failure?`,[`The tax is set at the wrong level because the true external cost is unknown`,`Unintended consequences, such as switching to other unhealthy products`],[`The tax automatically removes all external costs`,`Administration costs are always zero`],`Information gaps and unintended consequences are listed causes of government failure in the specification.`),
+O(5,'1.4.2',`Put this chain in order: how a maximum rent can lead to government failure.`,[`Government sets a maximum rent below equilibrium`,`Quantity demanded rises and quantity supplied falls`,`There is excess demand for rented housing`,`Landlords cut quality or leave the market, and a black market grows`,`A net welfare loss arises: government failure`],`Link the price control to the effects on quantity, then to the unintended consequences, then to welfare.`),
+G(5,'1.4.1',`A tax on a demerit good aims to correct a {0}. It shifts supply {1}, raising the price and reducing {2}. If demand is {3}, consumption falls only slightly.`,[[`negative externality`,`positive externality`],[`left`,`right`],[`consumption`,`production costs`],[`inelastic`,`elastic`]],`Evaluation point: the tax is more effective at correcting the externality when demand is more elastic.`)
+]},
+/* ---------- 7 ---------- */
+{id:'bg',name:'Business growth & objectives',short:'Growth & objectives',refs:'3.1 · 3.2',items:[
+M(1,'3.1.2',`Organic (internal) growth is:`,[`Growth from expanding using the firm's own resources and retained profits`,`Growth by merging with a rival`,`Growth by taking over a supplier`,`Growth through a demerger`],`Organic growth comes from within, for example new outlets or product lines. It is slower but lower risk than mergers.`),
+P(1,'3.1.2',`Match each type of integration to its description.`,[[`Horizontal`,`Merging with a firm at the same stage of production`],[`Backward vertical`,`Merging with a supplier`],[`Forward vertical`,`Merging with a distributor or retailer`],[`Conglomerate`,`Merging with a firm in an unrelated industry`]],`The type of integration determines the benefits and the risks.`),
+T(1,'3.1.1',`The principal-agent problem arises from the separation of ownership and control.`,true,`Owners (principals) want one thing, but managers (agents) may pursue their own objectives, such as bonuses.`),
+S(2,'3.1.2',`Which type of integration is each?`,[`Horizontal`,`Vertical`,`Conglomerate`],[[`Two supermarkets merge`,0],[`A car maker buys a steel supplier`,1],[`A tobacco company buys a snack firm`,2],[`An airline buys a travel agency`,1],[`Two rival banks merge`,0],[`A supermarket buys a car insurance firm`,2]],`Same stage and same industry is horizontal. Different stages of the same supply chain is vertical. Unrelated industries is conglomerate.`),
+M(2,'3.2.1',`A firm aiming for REVENUE maximisation produces where:`,[`MR = 0`,`MR = MC`,`AR = AC`,`MC = 0`],`Revenue is highest when the extra unit adds no revenue, so MR = 0. Profit maximisation is where MR = MC.`),
+M(2,'3.2.1',`Satisficing means:`,[`Aiming for an acceptable level of profit rather than the maximum`,`Maximising sales volume`,`Maximising revenue`,`Making zero profit`],`Managers with several stakeholders often aim for "good enough" results.`),
+N(3,'3.2.1',`A firm sells 400 units at £12 each. Its total cost is £3,600. What is its profit (£)?`,1200,.01,`£`,`Total revenue = 400 × £12 = £4,800. Profit = TR − TC = 4,800 − 3,600 = £1,200.`),
+M(3,'3.1.2',`Which is a likely advantage of HORIZONTAL integration?`,[`Economies of scale and greater market power`,`Control over supply costs`,`Diversified risk across industries`,`A new retail outlet`],`Combining rivals raises market share and allows bulk buying and shared overheads. Vertical integration secures supply chains, and conglomerates diversify risk.`),
+M(4,'3.1.1',`The managers of a firm owned by shareholders pursue risky takeovers to earn bigger bonuses. This is an example of:`,[`The principal-agent problem`,`Satisficing`,`Organic growth`,`A demerger`],`Managers (agents) put their own interests ahead of those of the shareholders (principals).`),
+M(4,'3.2.1',`Managers are paid on sales targets. They cut price to raise volume, even though profit falls, until AC = AR. Which objective is this?`,[`Sales maximisation`,`Profit maximisation`,`Revenue maximisation`,`Satisficing`],`Sales maximisation pushes output as high as possible while still making normal profit (AR = AC).`),
+O(5,'3.1.2',`Put this chain in order: how horizontal integration can lead to higher prices.`,[`Two rival firms merge`,`Market share and concentration rise`,`There is less competition in the market`,`The firm gains pricing power`,`The firm can raise prices, so consumers are worse off`],`Evaluate with: it depends on barriers to entry and on regulation by the CMA.`),
+G(5,'3.1.2',`A firm growing by {0} integration controls its inputs and reduces {1} costs. But it may suffer {2} of scale, and managers may pursue their own {3}.`,[[`backward vertical`,`horizontal`],[`input`,`output`],[`diseconomies`,`economies`],[`objectives`,`profits`]],`A good evaluation compares benefits (control, lower costs) with costs (size, inflexibility, agency problems).`)
+]},
+/* ---------- 8 ---------- */
+{id:'rc',name:'Revenue, costs & profit',short:'Revenue, costs, profit',refs:'3.3',items:[
+M(1,'3.3.1',`Marginal revenue is:`,[`The extra revenue from selling one more unit`,`Total revenue divided by quantity`,`Price times quantity`,`The extra cost of one more unit`],`MR = change in total revenue ÷ change in quantity. AR = TR ÷ Q.`),
+P(1,'3.3.2',`Match each term to its formula.`,[[`Total revenue`,`Price × Quantity`],[`Average revenue`,`Total revenue ÷ Quantity`],[`Marginal cost`,`Change in total cost ÷ change in quantity`],[`Average variable cost`,`Total variable cost ÷ Quantity`]],`Learn these formulae: they appear in calculation questions across Theme 3.`),
+T(1,'3.3.2',`Fixed costs do not change with output in the short run.`,true,`Examples: rent and insurance. Variable costs, such as raw materials and wages, rise with output.`),
+M(2,'3.3.2',`Why does the short-run marginal cost curve eventually rise?`,[`Diminishing marginal productivity of the variable factor`,`Economies of scale`,`Fixed costs rising`,`Price rising`],`Adding variable inputs to fixed capital eventually makes each extra worker less productive.`),
+S(2,'3.3.3',`Is each one an economy or a diseconomy of scale?`,[`Economy of scale`,`Diseconomy of scale`],[[`Bulk buying discounts`,0],[`Communication problems in a large firm`,1],[`Specialist managers`,0],[`Lower motivation as the firm grows`,1],[`Cheaper finance for large firms`,0],[`Coordination problems between sites`,1]],`Economies reduce long-run average cost as output rises. Diseconomies increase it.`),
+M(2,'3.3.4',`Normal profit is:`,[`The minimum profit needed to keep the firm in the industry`,`Profit above the minimum, which attracts new entrants`,`A loss that firms can sustain`,`Profit from normal trading`],`Normal profit covers the opportunity cost of enterprise. Supernormal profit is anything above it.`),
+N(3,'3.3.2',`Total fixed cost is £500 and average variable cost is £8 at 100 units. What is total cost (£)?`,1300,.01,`£`,`TVC = 8 × 100 = £800. TC = TFC + TVC = 500 + 800 = £1,300.`),
+N(3,'3.3.2',`Output rises from 100 to 105 units. Total cost rises from £1,300 to £1,345. What is the marginal cost per unit (£)?`,9,.01,`£`,`MC = change in TC ÷ change in Q = 45 ÷ 5 = £9.`),
+M(4,'3.3.4',`The shaded rectangle shows a perfectly competitive firm at its profit-maximising output. What does it represent?`,[`Supernormal profit`,`Normal profit`,`Total cost`,`A loss`],`Price (AR) is above AC at the output where MC = MR, so the firm earns supernormal profit. The rectangle is (AR − AC) × quantity.`,'pc'),
+M(4,'3.3.4',`In the short run, a firm is making a loss. When should it keep producing?`,[`When price covers average variable cost`,`When price is below average variable cost`,`Only when price is above average total cost`,`Never: a loss-making firm should always close at once`],`If price ≥ AVC the firm covers its variable costs and contributes towards fixed costs. Below AVC, shutting down loses less.`),
+O(5,'3.3.2',`Put this chain in order: why average costs eventually rise in the short run.`,[`The firm adds more variable labour to fixed capital`,`At first, specialisation raises output per worker`,`Eventually diminishing marginal productivity sets in`,`Each extra worker adds less output but costs the same wage`,`MC rises and pulls average cost up`],`The key link is diminishing marginal productivity: it explains the U shape of short-run cost curves.`),
+G(5,'3.3.4',`A firm maximises profit where {0}. If price is above average cost at that output it earns {1} profit, which in a contestable market {2} new entrants, shifting the firm's demand curve {3}.`,[[`MR = MC`,`MR = AR`],[`supernormal`,`normal`],[`attracts`,`deters`],[`left`,`right`]],`In the long run in a contestable market, entry competes supernormal profit away.`)
+]},
+/* ---------- 9 ---------- */
+{id:'ms',name:'Market structures & efficiency',short:'Market structures',refs:'3.4',items:[
+M(1,'3.4.2',`Which market structure has many firms, identical products and freedom of entry?`,[`Perfect competition`,`Monopoly`,`Oligopoly`,`Monopolistic competition`],`Perfect competition: many price takers, homogeneous products, perfect information and no barriers to entry.`),
+P(1,'3.4.1',`Match each market structure to its main feature.`,[[`Monopoly`,`A single dominant seller with high barriers to entry`],[`Oligopoly`,`A few large, interdependent firms`],[`Perfect competition`,`Many price-taking firms selling identical products`],[`Monopolistic competition`,`Many firms with differentiated products`]],`The degree of competition affects prices, output and efficiency.`),
+T(1,'3.4.4',`A cartel is an example of overt collusion.`,true,`Overt collusion is a formal agreement, such as OPEC. Tacit collusion is an unspoken understanding, such as price leadership.`),
+S(2,'3.4.2 / 3.4.4 / 3.4.5',`Which market structure does each feature describe?`,[`Perfect competition`,`Oligopoly`,`Monopoly`],[[`Price taker`,0],[`Interdependence between firms`,1],[`A single seller with high barriers to entry`,2],[`Homogeneous products`,0],[`Price leadership`,1],[`Possible third-degree price discrimination`,2]],`Features are linked to structures. Learn the characteristics, then draw the diagrams.`),
+M(2,'3.4.1',`Productive efficiency occurs where:`,[`Output is produced at the lowest average cost`,`Price equals marginal cost`,`Profit is maximised`,`Price equals average revenue`],`Productive efficiency means producing at minimum AC. Allocative efficiency is where P = MC.`),
+M(2,'3.4.1',`Allocative efficiency occurs where:`,[`Price equals marginal cost`,`Average cost is at its minimum`,`MR = MC`,`Price equals average cost`],`P = MC means the value consumers place on the last unit equals the cost of resources used to make it.`),
+N(3,'3.4.4',`Market shares are 30%, 25%, 15%, 10% and 8%, with the rest small. What is the THREE-firm concentration ratio (%)?`,70,.01,`%`,`CR3 = 30 + 25 + 15 = 70%. A high ratio suggests an oligopoly.`),
+M(3,'3.4.5',`In the monopoly diagram, which condition is satisfied at the profit-maximising output Qm?`,[`MR = MC`,`AR = MC`,`AR = AC`,`MR = AR`],`All profit-maximising firms produce where MR = MC. The monopolist then reads the price off the demand (AR) curve.`,'mono'),
+M(4,'3.4.4',`Two airlines each choose a High or Low price. Both Low: £2m each. Both High: £5m each. One Low, one High: Low earns £8m, High earns £0. What is the likely outcome?`,[`Both choose Low and earn £2m each`,`Both choose High and earn £5m each`,`One chooses Low and one High`,`Neither chooses a price`],`Low is the dominant strategy because it pays more whatever the rival does. Both firms end up worse off than if they had colluded: the prisoner's dilemma.`),
+X(4,'3.4.5',`Which TWO are possible BENEFITS of monopoly?`,[`Large economies of scale can reduce average costs`,`Supernormal profit can fund research (dynamic efficiency)`],[`Lower prices than perfect competition are guaranteed`,`Greater allocative efficiency than perfect competition`],`Monopoly can bring lower costs and innovation, but this depends on how the firm behaves, so evaluate.`),
+O(5,'3.4.4',`Put this chain in order: why oligopolists often avoid price wars.`,[`There are few firms and they are interdependent`,`A price cut by one firm is likely to be matched by rivals`,`No firm gains market share, but all lose revenue`,`Firms avoid price competition or collude`,`Firms compete through non-price methods such as branding`],`This explains why oligopolies compete through advertising, quality and loyalty schemes.`),
+G(5,'3.4.5',`A monopolist restricts output where MR = MC and charges a price {0} marginal cost, so it is {1} inefficient. But supernormal profit {2} by barriers to entry can fund {3} efficiency.`,[[`above`,`below`],[`allocatively`,`productively`],[`protected`,`eliminated`],[`dynamic`,`allocative`]],`Evaluation: whether the benefits outweigh the costs depends on whether the monopolist actually reinvests its profit.`)
+]},
+/* ---------- 10 ---------- */
+{id:'lm',name:'Labour market & competition policy',short:'Labour & competition',refs:'3.5 · 3.6',items:[
+M(1,'3.5.1',`Demand for labour is a DERIVED demand because:`,[`Firms want workers only for the goods and services they help produce`,`It comes from the government`,`Workers demand jobs`,`Wages derive from profit`],`If demand for the product rises, firms need more workers to produce it.`),
+P(1,'3.5.2',`Match each term to its meaning.`,[[`Geographical immobility`,`Workers are unable or unwilling to move to find work`],[`Occupational immobility`,`Workers lack the skills to switch jobs`],[`Monopsony`,`A single (or dominant) buyer of labour`],[`Minimum wage`,`A legal floor on hourly pay`]],`Immobility of labour is a market failure that causes structural unemployment.`),
+T(1,'3.4.6',`A monopsony is a market with only one seller.`,false,`A monopsony has one buyer (for example, a single large employer in a town). A monopoly has one seller.`),
+X(2,'3.5.1',`Select ALL the factors that shift the demand for labour to the RIGHT.`,[`A rise in demand for the final product`,`A rise in labour productivity`],[`A rise in the wage rate`,`An increase in the number of workers available`],`The wage rate causes a movement along the demand curve. The number of workers available is a supply-side factor.`),
+S(2,'3.5.1 / 3.5.2',`Does each change shift the demand for labour or the supply of labour?`,[`Demand for labour`,`Supply of labour`],[[`Higher migration`,1],[`Higher labour productivity`,0],[`Higher wages in rival occupations`,1],[`Higher price of the final product`,0],[`A change in income tax or benefits`,1],[`A rise in demand for the product`,0]],`Demand comes from firms (productivity, product demand). Supply comes from workers (migration, wages elsewhere, tax and benefits).`),
+M(2,'3.6.1',`Privatisation is:`,[`The transfer of ownership from the public sector to the private sector`,`The transfer of ownership from the private sector to the state`,`A merger of two private firms`,`A price cap on a monopoly`],`Nationalisation is the reverse. Privatisation is used to promote competition and efficiency.`),
+N(3,'3.5.3',`The wage rises from £10 to £11 and employment falls from 500 to 480. Calculate the wage elasticity of demand for labour.`,-.4,.02,``,`%ΔW = +10%. %ΔQ = −4%. Elasticity = −4 ÷ 10 = −0.4, so demand for labour is inelastic.`),
+M(3,'3.6.1',`A price cap on a regulated monopoly aims to:`,[`Limit prices so that consumers are protected`,`Maximise the monopolist's profit`,`Raise barriers to entry`,`Increase the firm's market share`],`Price regulation limits the exploitation of market power and encourages efficiency.`),
+M(4,'3.5.3',`A national minimum wage is set ABOVE equilibrium in a competitive labour market. What is the most likely result?`,[`Higher pay for those in work but fewer jobs`,`Higher pay and more jobs`,`Lower pay and more jobs`,`No effect`],`The wage floor raises pay but reduces quantity of labour demanded. Evaluate: the effect depends on the elasticity of demand for labour.`),
+M(4,'3.6.2',`Regulatory capture occurs when:`,[`A regulator comes to act in the interests of the industry it regulates`,`A regulator closes a firm down`,`A firm captures market share`,`A regulator sets prices too low`],`Regulatory capture is a limit to government intervention, linked to asymmetric information and the closeness of regulators to firms.`),
+O(5,'3.6.1',`Put this chain in order: why a merger may be referred to the competition authority.`,[`The merger would raise market share and concentration`,`Competition between firms is likely to fall`,`The merged firm gains pricing power`,`Prices could rise or quality could fall`,`The regulator may block the merger or impose conditions to protect consumers`],`Good answers consider whether the merger's benefits, such as economies of scale, outweigh the loss of competition.`),
+G(5,'3.5.3',`A minimum wage set {0} equilibrium raises incomes of those {1} but reduces employment if demand for labour is {2}, so the net effect depends on the {3} of demand for labour.`,[[`above`,`below`],[`in work`,`unemployed`],[`elastic`,`inelastic`],[`elasticity`,`level`]],`This is a classic evaluation: the size of the employment loss depends on elasticity. In a monopsony the effect may differ.`)
+]}
+];
+SEC.forEach(s=>s.items.forEach((it,k)=>{it.sec=s.id;it.id=s.id+k;}));
+
+/* ===== APP ===== */
+const LV=['','Recall','Understand','Apply','Exam context','Chain & evaluate'];
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const refName=r=>r.split(' / ').map(x=>REFS[x]||'').filter(Boolean).join(' / ');
+const secOf=id=>SEC.find(s=>s.id===id);
+const app=$('#app');
+const st={sel:new Set(SEC.map(s=>s.id)),range:'full',order:'ramp',queue:[],i:0,res:[],answered:false,api:null,mode:'start'};
+
+/* ---------- fit to one screen: shrink text until nothing overflows ---------- */
+function fit(){
+  const root=document.documentElement,main=$('#main');
+  if(!main)return;
+  let u=Math.max(13,Math.min(21,innerWidth/46,innerHeight/32));
+  for(;u>9;u-=.5){
+    root.style.fontSize=u+'px';
+    if(main.scrollHeight<=main.clientHeight+1&&document.body.scrollWidth<=innerWidth+1)break;
+  }
+}
+addEventListener('resize',fit);
+
+/* ---------- diagrams ---------- */
+const FW=240,FH=172,OX=36,OY=148,PW=186,PH=124;
+const FX=x=>OX+x*PW/100,FY=y=>OY-y*PH/100;
+const crv=(f,a,b,s=2)=>{const p=[];for(let x=a;x<=b+1e-9;x+=s)p.push([x,f(x)]);return p;};
+const pth=p=>p.map((q,i)=>(i?'L':'M')+FX(q[0]).toFixed(1)+' '+FY(q[1]).toFixed(1)).join('');
+function svgFig(o){
+  let s=`<svg class="fig" viewBox="0 0 ${FW} ${FH}" role="img" aria-label="${esc(o.alt)}">`;
+  s+=`<path class="ax" d="M${OX} ${OY-PH-8}V${OY}H${OX+PW+6}"/>`;
+  s+=`<text class="al" x="${OX+PW+4}" y="${OY+17}" text-anchor="end">${o.xl}</text><text class="al" x="${OX-2}" y="${OY-PH-11}">${o.yl}</text>`;
+  const L=(t,x,y,a)=>`<text x="${FX(x).toFixed(1)}" y="${(FY(y)+3).toFixed(1)}" text-anchor="${a||'start'}">${t}</text>`;
+  o.els.forEach(e=>{
+    if(e.k==='fill')s+=`<path class="${e.c}" d="${pth(e.p)}Z"/>`;
+    if(e.k==='ln'){s+=`<path class="ln c${e.c}" d="${pth(e.p)}"/>`;if(e.l)s+=`<g class="lb c${e.c}t">${L(e.l,e.lp[0],e.lp[1],e.lp[2])}</g>`;}
+    if(e.k==='ds'){
+      if(e.v!==false)s+=`<path class="ds" d="M${FX(e.x)} ${FY(e.y)}V${OY}"/>`;
+      if(e.h!==false)s+=`<path class="ds" d="M${FX(e.x)} ${FY(e.y)}H${OX}"/>`;
+      if(e.xl)s+=`<text x="${FX(e.x)}" y="${OY+9}" text-anchor="middle">${e.xl}</text>`;
+      if(e.yl)s+=`<text x="${OX-3}" y="${FY(e.y)+3}" text-anchor="end">${e.yl}</text>`;
+    }
+    if(e.k==='dot'){s+=`<circle class="dt" cx="${FX(e.x)}" cy="${FY(e.y)}" r="2.4"/>`;if(e.l)s+=`<text class="dl" x="${FX(e.x)+(e.dx||4)}" y="${FY(e.y)+(e.dy||-3)}">${e.l}</text>`;}
+    if(e.k==='tx')s+=L(e.t,e.x,e.y,e.a||'middle');
+  });
+  return s+'</svg>';
+}
+const SS=x=>.875*x+6.25,DD=x=>93.75-.875*x;
+const ACf=x=>.012*(x-45)**2+30,MCf=x=>ACf(x)+.024*x*(x-45);
+const solve=(f,a,b)=>{for(let i=0;i<60;i++){const m=(a+b)/2;(f(a)*f(m)<=0)?b=m:a=m;}return(a+b)/2;};
+function pf(p,lab){
+  const qd=(93.75-p)/.875,qs=(p-6.25)/.875;
+  return {alt:'Supply and demand with a price control',xl:'Quantity',yl:'Price',els:[
+    {k:'ln',p:[[10,SS(10)],[90,SS(90)]],c:'S',l:'S',lp:[91,SS(90)+1]},
+    {k:'ln',p:[[10,DD(10)],[90,DD(90)]],c:'D',l:'D',lp:[91,DD(90)+4]},
+    {k:'ln',p:[[4,p],[96,p]],c:'X',l:lab,lp:[97,p,'start']},
+    {k:'ds',x:qd,y:p,xl:'Qd',h:false},{k:'ds',x:qs,y:p,xl:'Qs',h:false},
+    {k:'ds',x:50,y:50,yl:'P*',v:false},{k:'dot',x:50,y:50}]};
+}
+const FIGS={
+ sd1:()=>({alt:'Supply and demand: demand shifts right from D to D1',xl:'Quantity',yl:'Price',els:[
+  {k:'ln',p:[[10,SS(10)],[90,SS(90)]],c:'S',l:'S',lp:[91,SS(90)+1]},
+  {k:'ln',p:[[10,DD(10)],[90,DD(90)]],c:'D',l:'D',lp:[91,DD(90)+4]},
+  {k:'ln',p:[[30,85],[100,23.75]],c:'X',l:'D1',lp:[101,23]},
+  {k:'ds',x:50,y:50,xl:'Q1',yl:'P1'},{k:'ds',x:60,y:58.75,xl:'Q2',yl:'P2'},
+  {k:'dot',x:50,y:50},{k:'dot',x:60,y:58.75}]}),
+ tax:()=>({alt:'Supply and demand with a per-unit tax; area A above P1, area B below P1',xl:'Quantity',yl:'Price',els:[
+  {k:'fill',p:[[0,50],[38.57,50],[38.57,60],[0,60]],c:'f1'},
+  {k:'fill',p:[[0,40],[38.57,40],[38.57,50],[0,50]],c:'f2'},
+  {k:'ln',p:[[10,SS(10)],[80,SS(80)]],c:'S',l:'S',lp:[81,SS(80)-2]},
+  {k:'ln',p:[[10,SS(10)+20],[80,SS(80)+20]],c:'O',l:'S + tax',lp:[81,SS(80)+22]},
+  {k:'ln',p:[[10,DD(10)],[90,DD(90)]],c:'D',l:'D',lp:[91,DD(90)+4]},
+  {k:'ds',x:38.57,y:60,xl:'Q2',yl:'P2'},{k:'ds',x:50,y:50,yl:'P1',v:false},{k:'ds',x:38.57,y:40,yl:'P3',v:false},
+  {k:'dot',x:38.57,y:60},{k:'dot',x:50,y:50},{k:'dot',x:38.57,y:40},
+  {k:'tx',x:17,y:54.5,t:'A'},{k:'tx',x:17,y:44.5,t:'B'}]}),
+ ext:()=>({alt:'Negative externality: MPC, MSC and demand, with welfare loss triangle',xl:'Quantity',yl:'Costs / benefits',els:[
+  {k:'fill',p:[[38.57,60],[50,50],[50,70]],c:'f3'},
+  {k:'ln',p:[[10,SS(10)],[85,SS(85)]],c:'S',l:'MPC',lp:[86,SS(85)]},
+  {k:'ln',p:[[10,SS(10)+20],[75,SS(75)+20]],c:'O',l:'MSC',lp:[76,SS(75)+21]},
+  {k:'ln',p:[[10,DD(10)],[90,DD(90)]],c:'D',l:'D = MSB',lp:[91,DD(90)+4,'end']},
+  {k:'ds',x:38.57,y:60,xl:'Q1',h:false},{k:'ds',x:50,y:50,xl:'Q2',h:false},
+  {k:'dot',x:38.57,y:60},{k:'dot',x:50,y:50}]}),
+ floor:()=>pf(65,'Pmin'),
+ ceil:()=>pf(35,'Pmax'),
+ ppf:()=>{const c=[];for(let a=0;a<=90;a+=3){const r=a*Math.PI/180;c.push([90*Math.sin(r),90*Math.cos(r)]);}
+  return {alt:'Production possibility frontier with points A, B and C',xl:'Consumer goods',yl:'Capital goods',els:[
+  {k:'ln',p:c,c:'D',l:'PPF',lp:[72,58]},
+  {k:'dot',x:63.6,y:63.6,l:'A',dx:-8,dy:-4},{k:'dot',x:40,y:40,l:'B',dx:4,dy:-4},{k:'dot',x:80,y:80,l:'C',dx:4,dy:-4}]};},
+ pc:()=>{const q=solve(x=>MCf(x)-50,45,80),a=ACf(q);
+  return {alt:'Perfectly competitive firm with price above average cost; shaded rectangle',xl:'Quantity',yl:'£',els:[
+  {k:'fill',p:[[0,a],[q,a],[q,50],[0,50]],c:'f1'},
+  {k:'ln',p:crv(ACf,10,75),c:'D',l:'AC',lp:[76,ACf(75)-3]},
+  {k:'ln',p:crv(MCf,10,75),c:'S',l:'MC',lp:[76,MCf(75)]},
+  {k:'ln',p:[[4,50],[96,50]],c:'X',l:'AR = MR',lp:[96,45,'end']},
+  {k:'ds',x:q,y:50,xl:'Q1',h:false},{k:'dot',x:q,y:50}]};},
+ mono:()=>{const AR=x=>95-.8*x,MR=x=>95-1.6*x,q=solve(x=>MR(x)-MCf(x),20,50);
+  return {alt:'Monopoly diagram with AR, MR, MC and AC',xl:'Quantity',yl:'£',els:[
+  {k:'ln',p:crv(ACf,10,75),c:'D',l:'AC',lp:[76,ACf(75)-4]},
+  {k:'ln',p:crv(MCf,10,72),c:'S',l:'MC',lp:[73,MCf(72)]},
+  {k:'ln',p:[[10,AR(10)],[100,AR(100)]],c:'X',l:'AR = D',lp:[98,AR(98)+7,'end']},
+  {k:'ln',p:[[10,MR(10)],[55,MR(55)]],c:'O',l:'MR',lp:[56,MR(55)]},
+  {k:'ds',x:q,y:AR(q),xl:'Qm',yl:'Pm'},{k:'dot',x:q,y:AR(q)},{k:'dot',x:q,y:MR(q)}]};}
+};
+
+/* ---------- start screen ---------- */
+function pool(){
+  let items=[];
+  SEC.forEach((s,si)=>{if(st.sel.has(s.id))s.items.forEach((it,k)=>{
+    if(st.range==='found'&&it.l>3)return;
+    if(st.range==='exam'&&it.l<4)return;
+    items.push({it,si,k});});});
+  items.sort((a,b)=>st.order==='ramp'?(a.it.l-b.it.l||a.si-b.si||a.k-b.k):(a.si-b.si||a.it.l-b.it.l||a.k-b.k));
+  return items.map(x=>x.it);
+}
+function showStart(){
+  st.mode='start';
+  const total=SEC.reduce((n,s)=>n+s.items.length,0);
+  app.innerHTML=`<div class="top"><div class="brand"><b>Year 12 Economics</b> · Microeconomics quiz</div><div class="sub">Edexcel A (9EC0) · Themes 1 and 3 · ${total} questions</div></div>
+  <div id="main" class="startmain">
+   <div class="card intro"><b>Choose your sections.</b> Questions start with single facts and build up to exam-style chains of reasoning. At the end you get a clear plan for what to work on next.</div>
+   <div class="grid" id="secs"></div>
+   <div class="opts">
+     <div class="og"><span class="ol">Questions</span>
+       <label><input type="radio" name="rg" value="full"> Full ramp (levels 1–5)</label>
+       <label><input type="radio" name="rg" value="found"> Foundations (1–3)</label>
+       <label><input type="radio" name="rg" value="exam"> Exam practice (4–5)</label></div>
+     <div class="og"><span class="ol">Order</span>
+       <label><input type="radio" name="od" value="ramp"> Easy to hard across sections</label>
+       <label><input type="radio" name="od" value="sec"> Section by section</label></div>
+     <div class="og lvls">${[1,2,3,4,5].map(n=>`<span class="tag lv L${n}">${n} ${LV[n]}</span>`).join('')}</div>
+   </div></div>
+  <div class="foot"><div class="btns"><button class="ghost" id="all">Select all</button><button class="ghost" id="none">Clear</button><span class="sp"></span><button id="go" class="primary"></button></div></div>`;
+  const g=$('#secs');
+  SEC.forEach(s=>{
+    const b=el('button','sc'+(st.sel.has(s.id)?' on':''),`<span class="ck">${st.sel.has(s.id)?'✓':''}</span><span class="sn">${s.name}</span><span class="sr">Spec ${s.refs} · ${s.items.length} Qs</span>`);
+    b.setAttribute('aria-pressed',st.sel.has(s.id));
+    b.onclick=()=>{st.sel.has(s.id)?st.sel.delete(s.id):st.sel.add(s.id);showStart();};
+    g.appendChild(b);
+  });
+  document.querySelector(`input[name=rg][value=${st.range}]`).checked=true;
+  document.querySelector(`input[name=od][value=${st.order}]`).checked=true;
+  document.querySelectorAll('input[name=rg]').forEach(r=>r.onchange=()=>{st.range=r.value;upd();});
+  document.querySelectorAll('input[name=od]').forEach(r=>r.onchange=()=>{st.order=r.value;});
+  $('#all').onclick=()=>{SEC.forEach(s=>st.sel.add(s.id));showStart();};
+  $('#none').onclick=()=>{st.sel.clear();showStart();};
+  function upd(){const n=pool().length;const b=$('#go');b.textContent=n?`Start (${n} questions) →`:'Choose a section';b.disabled=!n;}
+  upd();
+  $('#go').onclick=()=>{st.queue=pool();begin();};
+  fit();
+}
+function begin(){st.i=0;st.res=[];showQ();}
+
+/* ---------- question screen ---------- */
+function showQ(){
+  st.mode='quiz';
+  const it=st.queue[st.i],sec=secOf(it.sec);
+  st.answered=false;st.keys=null;st.api={ready:()=>false,check:null,auto:false};
+  const pct=Math.round(st.i/st.queue.length*100);
+  const rn=refName(it.ref);
+  app.innerHTML=`<div class="top"><div class="brand"><b>${sec.short}</b></div>
+    <div class="pips" title="Difficulty">${[1,2,3,4,5].map(n=>`<i class="${n<=it.l?'on':''}"></i>`).join('')}</div>
+    <div class="cnt">Question ${st.i+1} of ${st.queue.length}</div><button class="ghost sm" id="endq">End quiz</button></div>
+   <div class="bar"><i style="width:${pct}%"></i></div>
+   <div id="main">
+    <div class="card qc"><div class="tags"><span class="tag lv L${it.l}">Level ${it.l} · ${LV[it.l]}</span><span class="tag">Spec ${it.ref}${rn?' · '+esc(rn):''}</span><span class="tag ty">${typeLabel(it)}</span></div>
+     <div class="qrow">${it.fig?`<div class="figbox">${svgFig(FIGS[it.fig]())}</div>`:''}<div class="qtext">${it.q.replace(/\{(\d)\}/g,'')}</div></div></div>
+    <div class="card ac" id="ans"></div></div>
+   <div class="foot"><div id="fb" class="fb hide" role="status" aria-live="polite"></div>
+    <div class="btns"><span class="hint" id="hint"></span><span class="sp"></span><button id="go" class="primary" disabled>Check answer</button></div></div>`;
+  if(it.t==='gap')$('.qtext').remove();
+  $('#endq').onclick=()=>{if(st.res.length||confirm('End the quiz now?'))showResults();};
+  $('#go').onclick=()=>{
+    if(st.answered){st.i++;st.i<st.queue.length?showQ():showResults();}
+    else if(st.api.ready()){const r=st.api.check();finish(r.ok,r.extra||'');}
+  };
+  RENDER[it.t](it,$('#ans'));
+  upd();fit();
+}
+const typeLabel=it=>({mcq:'Multiple choice',multi:'Select all that apply',tf:'True or false',match:'Match up',order:'Put in order',num:'Calculation',gap:'Complete the chain',sort:'Sort'}[it.t]);
+function upd(){const b=$('#go');if(!b||st.answered)return;b.disabled=!!st.api.auto||!st.api.ready();}
+function finish(ok,extra){
+  if(st.answered)return;st.answered=true;
+  const it=st.queue[st.i];
+  st.res.push({id:it.id,sec:it.sec,l:it.l,ref:it.ref,ok});
+  const fb=$('#fb');fb.className='fb '+(ok?'good':'bad');
+  fb.innerHTML=`<b>${ok?'✓ Correct.':'✗ Not quite.'}</b> ${extra} ${it.e}`;
+  const b=$('#go');b.disabled=false;b.textContent=st.i+1<st.queue.length?'Next →':'See my results →';b.focus();
+  $('#hint').textContent='';
+  fit();
+}
+
+/* ---------- activity renderers ---------- */
+const RENDER={
+ mcq(it,h,opts){
+  const base=opts||[it.o[0],...it.o.slice(1)].map((t,i)=>({t,c:i===0}));
+  const list=opts?base:shuffle(base);let pick=null;
+  h.className='card ac list';
+  list.forEach((o,i)=>{
+    const b=el('button','opt',`<span class="kk">${opts?(i?'F':'T'):'ABCDEF'[i]}</span><span class="ot">${o.t}</span><span class="mk"></span>`);
+    b.onclick=()=>{if(st.answered)return;pick=o;h.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');upd();};
+    o.b=b;h.appendChild(b);
+  });
+  st.api.ready=()=>pick!=null;
+  st.api.check=()=>{list.forEach(o=>{o.b.disabled=true;o.b.classList.remove('sel');if(o.c){o.b.classList.add('right');o.b.querySelector('.mk').textContent='✓';}else if(o===pick){o.b.classList.add('wrong');o.b.querySelector('.mk').textContent='✗';}});
+    const ok=pick.c;return{ok,extra:ok?'':`The answer is <b>${esc(list.find(o=>o.c).t)}</b>.`};};
+  st.keys=list;
+ },
+ tf(it,h){RENDER.mcq({o:[]},h,[{t:'True',c:it.v},{t:'False',c:!it.v}]);},
+ multi(it,h){
+  const list=shuffle([...it.good.map(t=>({t,c:true})),...it.bad.map(t=>({t,c:false}))]);const sel=new Set();
+  h.className='card ac list';
+  $('#hint').textContent=`Select ${it.good.length}`;
+  list.forEach((o,i)=>{
+    const b=el('button','opt',`<span class="kk">${'ABCDEF'[i]}</span><span class="ot">${o.t}</span><span class="mk"></span>`);
+    b.onclick=()=>{if(st.answered)return;sel.has(o)?sel.delete(o):sel.add(o);b.classList.toggle('sel');upd();};
+    o.b=b;h.appendChild(b);
+  });
+  st.api.ready=()=>sel.size>0;
+  st.api.check=()=>{let ok=true;list.forEach(o=>{o.b.disabled=true;o.b.classList.remove('sel');const s=sel.has(o);
+    if(o.c&&s){o.b.classList.add('right');o.b.querySelector('.mk').textContent='✓';}
+    else if(o.c&&!s){ok=false;o.b.classList.add('missed');o.b.querySelector('.mk').textContent='missed';}
+    else if(!o.c&&s){ok=false;o.b.classList.add('wrong');o.b.querySelector('.mk').textContent='✗';}});
+    return{ok,extra:ok?'':'Correct answers: '+it.good.map(g=>`<b>${esc(g)}</b>`).join('; ')+'.'};};
+  st.keys=list;
+ },
+ match(it,h){
+  h.className='card ac matchbox';
+  const L=it.pairs.map((p,i)=>({t:p[0],i})),R=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
+  let left=null,mist=0,done=0;
+  const cl=el('div','mcol'),cr=el('div','mcol');h.append(cl,cr);
+  $('#hint').textContent='Tap a term, then its match';
+  L.forEach(o=>{o.b=el('button','mt',esc(o.t));cl.appendChild(o.b);o.b.onclick=()=>{if(o.done||st.answered)return;if(left)left.b.classList.remove('sel');left=o;o.b.classList.add('sel');};});
+  R.forEach(o=>{o.b=el('button','mt',esc(o.t));cr.appendChild(o.b);o.b.onclick=()=>{
+    if(o.done||!left||st.answered)return;
+    if(left.i===o.i){left.done=o.done=true;[left.b,o.b].forEach(b=>{b.classList.remove('sel');b.classList.add('right');b.disabled=true;});left.b.insertAdjacentHTML('afterbegin','✓ ');left=null;
+      if(++done===it.pairs.length)finish(mist===0,mist?`You made ${mist} wrong match${mist>1?'es':''}.`:'');}
+    else{mist++;const l=left;o.b.classList.add('shake');l.b.classList.add('shake');setTimeout(()=>{o.b.classList.remove('shake');l.b.classList.remove('shake');},400);}
+  };});
+  st.api.auto=true;
+ },
+ order(it,h){
+  h.className='card ac list';
+  const steps=it.steps.map((t,i)=>({t,i}));let next=0,mist=0;
+  $('#hint').textContent='Tap the steps in the correct order';
+  shuffle(steps).forEach(o=>{
+    o.b=el('button','opt',`<span class="kk">·</span><span class="ot">${esc(o.t)}</span>`);
+    o.b.onclick=()=>{if(st.answered||o.done)return;
+      if(o.i===next){o.done=true;next++;o.b.classList.add('right');o.b.disabled=true;o.b.querySelector('.kk').textContent=next;
+        if(next===steps.length)finish(mist===0,mist?`You made ${mist} wrong tap${mist>1?'s':''}.`:'');}
+      else{mist++;o.b.classList.add('shake');setTimeout(()=>o.b.classList.remove('shake'),400);}};
+    h.appendChild(o.b);
+  });
+  st.api.auto=true;
+ },
+ num(it,h){
+  h.className='card ac numbox';
+  h.innerHTML=`<label class="nl">Your answer:</label><span class="nu">${it.unit==='£'?'£':''}</span><input id="ni" type="text" inputmode="decimal" autocomplete="off" placeholder="type a number"><span class="nu">${it.unit&&it.unit!=='£'?esc(it.unit):''}</span>`;
+  const i=$('#ni');i.oninput=upd;setTimeout(()=>i.focus(),50);
+  const val=()=>parseFloat(i.value.replace(/[£,%\s]/g,'').replace('−','-'));
+  st.api.ready=()=>!isNaN(val());
+  st.api.check=()=>{const v=val(),ok=Math.abs(v-it.a)<=it.tol;i.disabled=true;i.classList.add(ok?'right':'wrong');
+    return{ok,extra:ok?'':`The answer is <b>${it.a}${it.unit&&it.unit!=='£'?' '+esc(it.unit):''}</b>.`};};
+ },
+ gap(it,h){
+  h.className='card ac gapbox';
+  const sels=[];let html=esc(it.q).replace(/\{(\d)\}/g,(m,n)=>`<select data-n="${n}"></select>`);
+  h.innerHTML=`<div class="gaptext">${html}</div>`;
+  h.querySelectorAll('select').forEach(s=>{const n=+s.dataset.n,opts=it.gaps[n].map((t,k)=>({t,c:k===0}));
+    s.appendChild(new Option('choose…',''));shuffle(opts).forEach((o,k)=>{const op=new Option(o.t,k);op.c=o.c;s.appendChild(op);});
+    s.onchange=upd;sels[n]=s;});
+  $('#hint').textContent='Choose a word for every gap';
+  st.api.ready=()=>sels.every(s=>s.value!=='');
+  st.api.check=()=>{let ok=true;sels.forEach((s,n)=>{const c=s.options[s.selectedIndex].c;s.disabled=true;s.classList.add(c?'right':'wrong');if(!c)ok=false;});
+    return{ok,extra:ok?'':'Correct words: '+it.gaps.map(g=>`<b>${esc(g[0])}</b>`).join(' · ')+'.'};};
+ },
+ sort(it,h){
+  h.className='card ac sortbox';
+  const items=shuffle(it.items);let k=0,mist=0;const cnt=it.cats.map(()=>0);
+  h.innerHTML=`<div class="sitem" id="si"></div><div class="scats">${it.cats.map((c,i)=>`<button class="scat" data-c="${i}">${esc(c)} <small>(<span>0</span>)</small></button>`).join('')}</div><div class="sprog" id="sp"></div>`;
+  $('#hint').textContent='Tap the category that fits';
+  const show=()=>{$('#si').textContent=items[k][0];$('#sp').textContent=`${k} of ${items.length} sorted`;};
+  show();
+  h.querySelectorAll('.scat').forEach(b=>b.onclick=()=>{if(st.answered)return;const c=+b.dataset.c;
+    if(items[k][1]===c){cnt[c]++;b.querySelector('span').textContent=cnt[c];b.classList.add('flashr');setTimeout(()=>b.classList.remove('flashr'),300);k++;
+      if(k===items.length){$('#si').textContent='All sorted ✓';$('#sp').textContent='';finish(mist===0,mist?`You made ${mist} wrong sort${mist>1?'s':''}.`:'');}else show();}
+    else{mist++;$('#si').classList.add('shake');setTimeout(()=>$('#si').classList.remove('shake'),400);}});
+  st.api.auto=true;
+ }
+};
+addEventListener('keydown',e=>{
+  if(st.mode!=='quiz'||e.target.tagName==='SELECT')return;
+  if(e.key==='Enter'){const b=$('#go');if(b&&!b.disabled){e.preventDefault();b.click();}}
+  else if(!st.answered&&st.keys&&/^[a-f]$/i.test(e.key)&&e.target.tagName!=='INPUT'){const o=st.keys['abcdef'.indexOf(e.key.toLowerCase())];if(o&&o.b)o.b.click();}
+});
+
+/* ---------- results ---------- */
+const pc=(a,b)=>b?Math.round(a/b*100):null;
+const grp=(R,f)=>{const r=R.filter(f);return{n:r.length,k:r.filter(x=>x.ok).length,p:pc(r.filter(x=>x.ok).length,r.length)};};
+function showResults(){
+  st.mode='results';
+  const R=st.res,tot=grp(R,()=>true);
+  if(!R.length){showStart();return;}
+  const secs=SEC.map(s=>({s,...grp(R,x=>x.sec===s.id),know:grp(R,x=>x.sec===s.id&&x.l<=2),appl:grp(R,x=>x.sec===s.id&&(x.l===3||x.l===4)),chn:grp(R,x=>x.sec===s.id&&x.l===5),miss:[...new Set(R.filter(x=>x.sec===s.id&&!x.ok).flatMap(x=>x.ref.split(' / ')))].sort()})).filter(x=>x.n>0);
+  const lv=[1,2,3,4,5].map(n=>({lv:n,...grp(R,x=>x.l===n)})).filter(x=>x.n>0);
+  const skills=[['Knowledge (levels 1–2)',grp(R,x=>x.l<=2)],['Application and exam context (3–4)',grp(R,x=>x.l===3||x.l===4)],['Chains of reasoning (5)',grp(R,x=>x.l===5)]].filter(x=>x[1].n>0);
+  const col=p=>p>=80?'g':p>=55?'a':'r';
+  const names=a=>a.slice(0,3).map(r=>`<b>${r}</b> ${esc(refName(r))}`).join('; ');
+  /* priorities */
+  const weak=secs.filter(x=>x.p<85).sort((a,b)=>a.p-b.p).slice(0,3);
+  const steps=weak.map(x=>{
+    let how,tag;
+    if(x.know.n&&x.know.p<70){tag='Learn the content';how=`Reread your notes on ${names(x.miss)}. Write the key definitions and formulae from memory, then retake this section's Recall and Understand questions.`;}
+    else if(x.appl.n&&x.appl.p<65){tag='Practise applying it';how=`You know the ideas but lose marks applying them. Practise calculations (show formula, working, units) and annotate diagrams for ${names(x.miss)}.`;}
+    else if(x.chn.n&&x.chn.p<100){tag='Build longer chains';how=`Your knowledge is sound; now link it up. For ${names(x.miss)}, write 3-4 sentences each joined by "which leads to" or "because", ending with the effect on consumers, firms or the government. Then add "it depends on…".`;}
+    else{tag='Tidy up the gaps';how=`Review the questions you missed on ${names(x.miss)} and redo them tomorrow.`;}
+    return{t:x.s.name,p:x.p,tag,how};
+  });
+  const best=[...secs].sort((a,b)=>b.p-a.p)[0];
+  const lowSkill=[...skills].sort((a,b)=>a[1].p-b[1].p)[0];
+  let tip='';
+  if(skills.length>1&&lowSkill[1].p<70){
+    tip={0:'Your biggest skill gap is <b>knowledge</b>: build short flashcards for key terms and definitions and test yourself daily.',1:'Your biggest skill gap is <b>application</b>: practise 4–6 mark data-response questions and always use the context in your answer.',2:'Your biggest skill gap is <b>chains of reasoning</b>: use Point → because → which leads to → so, then evaluate to reach a judgement.'}[skills.indexOf(lowSkill)];
+  }
+  app.innerHTML=`<div class="top"><div class="brand"><b>Your results</b></div><div class="cnt">${R.length} question${R.length>1?'s':''} answered</div></div>
+  <div id="main" class="resmain">
+   <div class="rcol">
+    <div class="card big"><div class="score ${col(tot.p)}">${tot.k}<small> / ${tot.n}</small></div><div class="sp2">${tot.p}% correct</div></div>
+    <div class="card"><h3>By skill</h3>${skills.map(([n,g])=>`<div class="row"><span class="rn">${n}</span><span class="rb"><i class="${col(g.p)}" style="width:${g.p}%"></i></span><span class="rp">${g.p}%</span></div>`).join('')}
+     <div class="lvrow">${lv.map(x=>`<span class="tag lv L${x.lv}">L${x.lv} ${x.p}%</span>`).join('')}</div></div>
+    <div class="card"><h3>By section</h3><div class="secgrid">${secs.map(x=>`<div class="row"><span class="rn">${x.s.short}</span><span class="rb"><i class="${col(x.p)}" style="width:${x.p}%"></i></span><span class="rp">${x.p}%</span></div>`).join('')}</div></div>
+   </div>
+   <div class="rcol">
+    <div class="card plan"><h3>What to work on next</h3>
+     ${steps.length?steps.map((s,i)=>`<div class="step"><span class="num">${i+1}</span><div><div class="st"><b>${esc(s.t)}</b> <span class="tag ${s.p<55?'rt':'at'}">${s.p}% · ${s.tag}</span></div><div class="sd">${s.how}</div></div></div>`).join(''):`<div class="step"><span class="num">★</span><div><div class="st"><b>Excellent work across every section you tried.</b></div><div class="sd">Move on to timed exam practice: 6 and 9 mark questions with a diagram and an evaluative judgement. Retry the quiz in "Exam practice" mode in a week.</div></div></div>`}
+     ${tip?`<div class="tip">${tip}</div>`:''}
+     ${best&&best.p>=85&&steps.length?`<div class="tip ok">Strongest: <b>${esc(best.s.name)}</b> (${best.p}%). Keep it fresh with a quick retrieval quiz next week.</div>`:''}
+    </div>
+   </div>
+  </div>
+  <div class="foot"><div class="btns"><button class="ghost" id="copy">Copy summary</button><span class="sp"></span>
+   ${R.some(x=>!x.ok)?`<button class="ghost" id="redo">Redo missed questions (${R.filter(x=>!x.ok).length})</button>`:''}
+   <button class="primary" id="again">Choose sections →</button></div></div>`;
+  $('#again').onclick=showStart;
+  if($('#redo'))$('#redo').onclick=()=>{const miss=new Set(R.filter(x=>!x.ok).map(x=>x.id));st.queue=st.queue.filter(q=>miss.has(q.id));begin();};
+  $('#copy').onclick=()=>{
+    const t=`Y12 Economics microeconomics quiz: ${tot.k}/${tot.n} (${tot.p}%)\n`+secs.map(x=>`${x.s.name}: ${x.p}%`).join('\n')+'\nNext steps:\n'+(steps.length?steps.map((s,i)=>`${i+1}. ${s.t} (${s.p}%): ${s.tag}`).join('\n'):'Move to timed exam practice');
+    const done=()=>{$('#copy').textContent='Copied ✓';};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();});
+  };
+  fit();
+}
+showStart();
+
+</script>
+</body>
+</html>
